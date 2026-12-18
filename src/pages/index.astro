@@ -47,31 +47,10 @@ const cards = [
         <a href="/overview/">Explore features</a>
       </div>
     </div>
-    <div class="drawing" aria-hidden="true">
-      <div class="pad">
-        <div class="glass">
-          <div class="lcd">
-            Premier Elite
-            <br />
-            System Ready
-          </div>
-          <div class="lights">
-            <i></i>
-            <i></i>
-            <i></i>
-          </div>
-        </div>
-        <div class="keys">
-          {"123456789*0#".split("").map((k) => (
-            <strong>{k}</strong>
-          ))}
-          <div>
-            {["↑", "↓", "✓", "×"].map((k) => (
-              <strong>{k}</strong>
-            ))}
-          </div>
-        </div>
-      </div>
+    <div class="drawing">
+      <a class="keypad" href="/overview/#use-the-virtual-keypad">
+        <img src="/overview.png" width="1600" height="1000" alt="Explore the virtual keypad shown in the Texecom Dashboard simulator" />
+      </a>
     </div>
   </section>
   <section class="cards">

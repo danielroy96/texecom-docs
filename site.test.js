@@ -22,13 +22,10 @@ for (const path of routes) {
     titles.add(title);
     assert.doesNotMatch(html, /<script(?![^>]*src=)/);
     for (const [, ref] of html.matchAll(/(?:href|src)="([/#][^"]*)"/g)) {
-      if (ref.startsWith("#"))
-        assert.ok(html.includes('id="' + ref.slice(1) + '"'), ref);
-      else
-        assert.ok(
-          existsSync("dist" + ref + (ref.endsWith("/") ? "index.html" : "")),
-          ref,
-        );
+      const { pathname, hash } = new URL(ref, url);
+      const file = "dist" + pathname + (pathname.endsWith("/") ? "index.html" : "");
+      assert.ok(existsSync(file), ref);
+      if (hash) assert.ok(read(file).includes('id="' + hash.slice(1) + '"'), ref);
     }
   });
 }

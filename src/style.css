@@ -172,87 +172,21 @@ h2 {
   mask-image: radial-gradient(ellipse, #000 40%, transparent 73%);
   z-index: -1;
 }
-.pad {
-  width: 320px;
-  padding: 20px 20px 26px;
-  border-radius: 28px;
-  background: linear-gradient(120deg, #fff, #e5eaf3);
-  border: 1px solid #b6c0d2;
-  transform: perspective(950px) rotateX(23deg) rotateZ(-13deg);
-  box-shadow:
-    inset 0 3px 4px white,
-    inset 0 -3px 6px #b7c2d4,
-    0 4px #acb7c7,
-    0 6px #8591a6,
-    0 14px #bac5d6,
-    0 16px #8593a8,
-    -8px 29px 23px #23386846,
-    -14px 46px 55px #345fb438;
+/* The simulator keypad occupies 498 × 380 at (468, 371) in overview.png. */
+.keypad {
+  position: relative;
+  width: min(82%, 450px);
+  aspect-ratio: 498 / 380;
+  overflow: hidden;
+  border-radius: 3%;
+  box-shadow: 0 1px 3px #15294b47, 0 8px 12px #15294b20, 0 28px 45px #15294b2b;
 }
-.glass {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  background: linear-gradient(145deg, #354059, #0d1424 70%);
-  border-radius: 15px;
-  padding: 20px 14px;
-  box-shadow:
-    inset 0 2px 4px #040816,
-    0 2px white;
-}
-.lcd {
-  flex: 1;
-  padding: 8px 11px;
-  background:
-    repeating-linear-gradient(0deg, #ffffff09 0 1px, transparent 1px 3px),
-    #154dff;
-  color: #e7ffff;
-  font: bold 21px/1.3 monospace;
-  text-shadow: 0 0 5px #91eaff;
-  box-shadow:
-    inset 0 3px 8px #040a6f,
-    0 0 8px #407cff66;
-  border-radius: 4px;
-}
-.lights {
-  display: grid;
-  gap: 12px;
-  color: #586275;
-}
-.lights i:first-child {
-  background: #60ffb2;
-  box-shadow: 0 0 9px #28ff97;
-}
-.lights i:last-child {
-  background: #4b95ff;
-  box-shadow: 0 0 9px #217fff;
-}
-.keys,
-.keys div {
-  display: grid;
-  gap: 12px 10px;
-}
-.keys {
-  grid-template-columns: repeat(4, 1fr);
-  padding: 21px 4px 0;
-}
-.keys div {
-  grid-area: 1/4/5/5;
-}
-.keys strong {
-  background: linear-gradient(#fff, #e8edf7);
-  border-radius: 9px;
-  border: 1px solid #abb7cb;
-  text-align: center;
-  line-height: 35px;
-  color: #293964;
-  box-shadow:
-    0 3px #94a1b9,
-    0 5px 5px #384a6b42,
-    inset 0 -2px 3px #ccd6e7;
-}
-.keys div strong {
-  background: linear-gradient(#e1e9fa, #bccae1);
+.keypad img {
+  position: absolute;
+  width: calc(1600 / 498 * 100%);
+  height: auto;
+  left: calc(-468 / 498 * 100%);
+  top: calc(-371 / 380 * 100%);
 }
 .cards {
   display: grid;
@@ -472,14 +406,12 @@ small {
     font-size: 17px;
   }
   .drawing {
-    height: 355px;
-  }
-  .pad {
-    transform: scale(0.77) perspective(950px) rotateX(23deg) rotateZ(-13deg);
-    transform-origin: 50% 40%;
-  }
-  .drawing {
+    height: auto;
+    padding: 45px 0;
     grid-template-columns: 100%;
+  }
+  .keypad {
+    width: min(95%, 450px);
   }
   .cards a {
     display: block;
