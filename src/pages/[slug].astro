@@ -1,0 +1,51 @@
+---
+import Layout from "../Layout.astro";
+import { guides } from "../library";
+export function getStaticPaths() {
+  return guides.map((g, i) => ({ params: { slug: g.slug }, props: { i } }));
+}
+const { i } = Astro.props;
+const g = guides[i]!;
+const { Content, getHeadings } = g.page;
+const next = guides[i + 1];
+---
+
+<Layout title={g.title} description={g.description}>
+  <div class="docs">
+    <aside>
+      <details open>
+        <summary>Documentation</summary>
+        {guides.map((item, n) => (
+          <>
+            {item.section !== guides[n - 1]?.section && <b>{item.section}</b>}
+            <a
+              aria-current={n === i ? "page" : undefined}
+              href={"/" + item.slug + "/"}
+            >
+              {item.title}
+            </a>
+          </>
+        ))}
+      </details>
+    </aside>
+    <article>
+      <div class="label">{g.section}</div>
+      <h1>{g.title}</h1>
+      <p class="intro">{g.description}</p>
+      <Content />
+      {next && (
+        <a class="next" href={"/" + next.slug + "/"}>
+          Next · {next.title} →
+        </a>
+      )}
+    </article>
+    <aside class="toc">
+      <b>On this page</b>
+      {getHeadings()
+        .filter((h) => h.depth === 2)
+        .map((h) => (
+          <a href={"#" + h.slug}>{h.text}</a>
+        ))}
+    </aside>
+  </div>
+</Layout>

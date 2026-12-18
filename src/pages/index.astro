@@ -1,0 +1,107 @@
+---
+import Layout from "../Layout.astro";
+const cards = [
+  [
+    "installation",
+    "Installation",
+    "Check panel support, flash the ESP32 and run both containers with Docker Compose.",
+    "M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5",
+  ],
+  [
+    "overview",
+    "User guide",
+    "Read live zones, use the keypad and review changes before sending them to the panel.",
+    "M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14",
+  ],
+  [
+    "troubleshooting",
+    "Troubleshooting",
+    "Trace a lost connection, fix sign-in issues or find out why a setting is read-only.",
+    "M2 12h5l3-8 4 16 3-8h5",
+  ],
+];
+---
+
+<Layout
+  title="Premier Elite setup and user guides"
+  description="Connect a Texecom Premier Elite alarm to Home Assistant with ESPHome and MQTT. Install Texecom Dashboard, check zones and manage settings from your browser."
+>
+  <section class="hero">
+    <div>
+      <div class="label">
+        <i></i> Documentation
+      </div>
+      <h1>
+        Texecom
+        <br />
+        Dashboard
+      </h1>
+      <p>
+        Connect your Premier Elite alarm to Home Assistant. Monitor zones,
+        control areas and manage panel settings from your browser.
+      </p>
+      <div class="actions">
+        <a href="/installation/">
+          Get started <span>→</span>
+        </a>
+        <a href="/overview/">Explore features</a>
+      </div>
+    </div>
+    <div class="drawing" aria-hidden="true">
+      <div class="pad">
+        <div class="glass">
+          <div class="lcd">
+            Premier Elite
+            <br />
+            System Ready
+          </div>
+          <div class="lights">
+            <i></i>
+            <i></i>
+            <i></i>
+          </div>
+        </div>
+        <div class="keys">
+          {"123456789*0#".split("").map((k) => (
+            <strong>{k}</strong>
+          ))}
+          <div>
+            {["↑", "↓", "✓", "×"].map((k) => (
+              <strong>{k}</strong>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="cards">
+    {cards.map(([slug, title, body, path]) => (
+      <a href={"/" + slug + "/"}>
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        >
+          <path d={path} />
+        </svg>
+        <span>↗</span>
+        <h2>{title}</h2>
+        {body}
+      </a>
+    ))}
+  </section>
+  <section class="stack">
+    <h2>How it connects</h2>
+    <p>
+      The ESP32 carries serial data over encrypted Wi-Fi to a single service.
+      Home Assistant discovers the alarm through MQTT. The dashboard uses the
+      service’s HTTP gateway and Home Assistant sign-in.
+    </p>
+    {["esp32", "service", "dashboard"].map((s) => (
+      <a href={"https://github.com/danielroy96/texecom-" + s}>texecom-{s} ↗</a>
+    ))}
+  </section>
+</Layout>

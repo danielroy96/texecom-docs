@@ -1,0 +1,26 @@
+name: Documentation
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: npm test
+      - name: Validate example with dummy values
+        run: docker compose -f public/compose.yaml config --quiet
+        env:
+          UDL_PASSWORD: example
+          MQTT_PASSWORD: example
+          ESPHOME_API_KEY: example
+          GATEWAY_TOKEN: example
+          HA_PUBLIC_URL: https://ha.example.com
+          HA_INTERNAL_URL: http://homeassistant.local:8123
