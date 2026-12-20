@@ -8,6 +8,7 @@ export function getStaticPaths() {
 const { i } = Astro.props;
 const g = guides[i]!;
 const { Content, getHeadings } = g.page;
+const prev = guides[i - 1];
 const next = guides[i + 1];
 ---
 
@@ -43,14 +44,24 @@ const next = guides[i + 1];
       <div class="prose">
         <Content />
       </div>
-      {next && (
-        <a class="surround" href={"/" + next.slug + "/"}>
-          <small>Next</small>
-          <span>
-            {next.title} <Icon name="arrow-right" />
-          </span>
-        </a>
-      )}
+      <nav class="pager" aria-label="Previous and next pages">
+        {prev && (
+          <a class="surround prev" href={"/" + prev.slug + "/"}>
+            <small>Previous</small>
+            <span>
+              <Icon name="arrow-left" /> {prev.title}
+            </span>
+          </a>
+        )}
+        {next && (
+          <a class="surround next" href={"/" + next.slug + "/"}>
+            <small>Next</small>
+            <span>
+              {next.title} <Icon name="arrow-right" />
+            </span>
+          </a>
+        )}
+      </nav>
     </article>
     <aside class="toc">
       <p>On this page</p>

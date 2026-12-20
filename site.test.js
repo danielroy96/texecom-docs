@@ -32,3 +32,8 @@ for (const path of routes) {
 test("Compose download matches the guide", () => {
   assert.ok(read("src/guides/docker.md").includes(read("public/compose.yaml")));
 });
+test("Bridge page carries the wiring diagram, labelled for screen readers", () => {
+  const html = read("dist/bridge/index.html");
+  assert.match(html, /<svg[^>]*role="img"[^>]*aria-labelledby="wiring-title wiring-desc"/);
+  assert.ok(html.includes('id="wiring-desc"'));
+});

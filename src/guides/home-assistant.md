@@ -1,17 +1,29 @@
 ---
 title: Home Assistant
-description: Configure HTTPS and admin sign-in, then verify MQTT discovery independently of the dashboard.
+description: Give the dashboard an HTTPS address, let it sign in with Home Assistant and check the alarm appears in both.
 section: Setup
 order: 4
 ---
 
-## Put HTTPS in front of the dashboard
+## Give the dashboard an HTTPS address
 
-Point a private hostname such as `alarm.example.com` at the Docker host using local DNS. Configure your host’s reverse proxy with a trusted certificate and forward requests to `http://127.0.0.1:8080`. Preserve the original host and scheme. If the proxy runs inside Compose, join it to the same network and use `http://dashboard:8080` instead.
+The dashboard signs you in with Home Assistant, which needs it on HTTPS.
 
-## Allow the browser origin
+1. Choose a private name for it, such as `alarm.example.com`, and point it at the Docker computer in your local DNS (your router, Pi-hole or AdGuard Home).
+2. Set up a reverse proxy with a trusted certificate for that name, such as Caddy, Traefik or Nginx Proxy Manager. Send its traffic to `http://127.0.0.1:8080`, keeping the original host name and `https` scheme.
+3. If the proxy runs in Docker itself, put it on the same Docker network as the dashboard and send its traffic to `http://dashboard:8080` instead.
 
-In Home Assistant, add the dashboard origin to the allowed origins list. Use the exact scheme, hostname and non-default port, without a path. If you manage HTTP through YAML, merge this into the existing `http` section of `configuration.yaml`, validate the configuration and restart Home Assistant.
+Keep the dashboard on your home network, or reach it through a VPN. Don't put it on the open internet.
+
+## Let the dashboard sign in
+
+Home Assistant only accepts sign-ins from addresses it's been told about.
+
+1. In Home Assistant, open **Settings → System → Network**.
+2. Under **HTTP server**, add the dashboard's address to **CORS allowed origins**, such as `https://alarm.example.com`. Give the scheme and host name, and the port only if it isn't 443. No path or trailing slash.
+3. Save. Home Assistant restarts, then asks you to confirm the change. Confirm within five minutes, or it goes back to the old settings.
+
+On older versions of Home Assistant without this setting, add the address to `configuration.yaml` instead, check the configuration and restart:
 
 ```yaml
 http:
@@ -19,18 +31,25 @@ http:
     - https://alarm.example.com
 ```
 
-See the [Home Assistant HTTP integration](https://www.home-assistant.io/integrations/http/) for the origin rules.
-
 ## Sign in
 
-Open the private dashboard address and sign in through Home Assistant with an administrator account. The dashboard server checks the signed-in user through Home Assistant’s WebSocket API. The gateway token stays on the server.
+Open the dashboard's address and sign in with a Home Assistant **administrator** account. Other accounts are turned away.
 
-By default every Home Assistant admin can sign in. To restrict access, add `NUXT_ALLOWED_USERS` under the dashboard’s `environment` with a comma-separated list of admin IDs or names. Run `docker compose up -d` after editing Compose. Access checks can be cached for five minutes.
+- Every Home Assistant administrator can use the dashboard. To allow only some of them, add `NUXT_ALLOWED_USERS` to the dashboard's `environment` in `compose.yaml`, listing Home Assistant user names or user IDs separated by commas. Then run `docker compose up -d`.
+- With `gateway.home_assistant` set in the service, as in [Docker setup](/docker/), the service checks each change with Home Assistant too. To limit who may change the panel, list them under `gateway.home_assistant.users` and run `docker compose restart texecom`.
+- The dashboard remembers each person's access for up to five minutes, so a change to who's allowed can take that long.
+- **Sign out** is in the menu under your name. To sign someone out everywhere, remove the dashboard's sign-in in their Home Assistant profile, under **Security → Refresh tokens**.
 
-## Verify both paths
+## Check the alarm in Home Assistant
 
-Find the alarm under **Settings → Devices & services → MQTT**. Expect an alarm entity for each configured area, sensors for zones in use and panel conditions such as power or faults. With the system disarmed, open a normal entry door and compare the zone in Home Assistant with **Overview**. Close it and verify both update.
+In Home Assistant, open **Settings → Devices & services → MQTT**. The alarm appears by itself, with:
 
-> MQTT controls are separate from dashboard permissions. The service accepts an arm-away command for configured areas even when `gateway.control` is off. Restrict broker access and who can publish commands. The example omits `ALARM_CODE`, so Home Assistant disarming is unavailable.
+- an alarm panel for each area in `areas`
+- a sensor for each zone in use, with its tamper and fault
+- the panel's power, its faults and its event log
 
-If you enable Home Assistant disarming, use MQTT over TLS. The service checks the supplied code against `ALARM_CODE` in its environment. The dashboard checks disarming against panel users instead.
+To check everything works end to end: with the alarm disarmed, open a door that has a contact. The zone should show open in both Home Assistant and the dashboard's **Overview**. Close it, and both should show it closed.
+
+> Home Assistant can arm the alarm whatever the dashboard's settings: the service takes its arm command for every area in `areas`. Only let people you trust control Home Assistant, and only let the service and Home Assistant use the MQTT broker.
+
+Home Assistant can't disarm the alarm until you give the service a code to use. To allow it, add `ALARM_CODE` (a panel user's code) to the service's `environment` and `.env`, and use MQTT over TLS so the code is never sent in plain text. Home Assistant then asks for that code to disarm. The dashboard doesn't use `ALARM_CODE`: it checks the code you type against the panel's own users.

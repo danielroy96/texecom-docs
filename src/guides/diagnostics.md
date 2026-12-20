@@ -1,26 +1,46 @@
 ---
 title: Diagnostics and tests
-description: Investigate a quiet detector, run a walk test and search the panel’s event history.
+description: Check a quiet detector, run a walk test, test the sounders and search the panel's event log.
 section: User guide
 order: 8
 ---
 
-## Investigate a detector
+## Check a detector
 
-In **Diagnostics**, find the zone and compare its last detection with its last message. A wireless check-in shows that the device communicated even when it detected no movement. Check battery, supervision and the weakest radio hop. A zone quiet for over two weeks deserves a closer look, especially in a busy room.
+Open **Diagnostics** and find the zone.
 
-For wider problems, compare mains and battery readings with recent keypad and expander trouble. An unmapped status means that reading is unavailable.
+- **Last active** is when the zone last saw something. For a wireless zone, **Last message** is when the panel last heard from it at all. Wireless detectors check in regularly even when nothing moves, so a recent message with an old activity usually means the detector works and the room has been empty.
+- For a wireless zone, check its battery, supervision and signal. The signal shown is the weakest step between the detector and the panel.
+- A zone that's been quiet for more than two weeks is marked. That's worth a look in a room that's often used.
+
+Diagnostics also shows the panel's mains and battery readings, the keypads and expanders with recent tampers and trouble, and the outputs. Anything the dashboard can't read from your panel yet says so.
 
 ## Run a walk test
 
-With the system disarmed, open **Walk test**, select the zones and start. Walk past each detector or open and close the relevant door. Wait for a tick beside each zone, then finish. Print the report or revisit missed zones. This page listens for activity without arming the system or driving the sounders.
+1. Disarm the areas the zones are in.
+2. Open **Walk test**, tick the zones to check, and choose **Start listening**.
+3. Walk past each detector, and open and close each door or window. Each zone gets a tick when it's seen.
+4. Choose **Finish** to see which zones weren't seen, and **Print** to keep a copy.
 
-## Test sounders and outputs
+The walk test only listens: the alarm works as normal throughout, and nothing sounds. A zone that isn't seen isn't necessarily faulty, so try it again before calling an engineer. For the panel's own engineer walk test, use the keypad.
 
-> **System tests** can activate real equipment, including the external bell. Check what each output drives, warn anyone affected and stay on site. The dashboard test command requires no panel code once `gateway.tests` is enabled.
+## Test the sounders and outputs
 
-Choose the test and duration. For an output test, verify the selected outputs before starting. Use **Stop** to finish early. The service also stops the test when time expires or an area is armed. The soak test section reports zones under observation and failures. An engineer starts soak tests at the keypad.
+**System tests** needs [`tests`](/permissions/) turned on.
 
-## Export an event timeline
+> These tests set off real equipment, including the outside bell, and need no code. Know what each output drives, warn the neighbours and anyone at home, and stay with the panel until the test ends.
 
-In **Event logs**, choose the system, mandatory or alarm log. Filter by date and search for the zone or event. With `data_dir` configured, **Load older** reaches records retained by the service. **Archived** marks events the panel has overwritten. CSV export covers the filtered range. Treat exports as private because they can reveal occupancy patterns.
+Choose the test and how long it runs. For an output test, check which outputs you've picked first. **Stop** ends a test early. The service also stops it when the time is up, or if an area is armed.
+
+The soak test section shows zones on soak test (**On test**) and any that have failed. An engineer starts an area soak test from the keypad.
+
+## Search the event log
+
+Open **Event logs** and choose the system, mandatory or alarm log.
+
+- Search for a zone, user or event, and choose dates to narrow it down.
+- **Load older** reads further back. While you're searching, it's **Search older events**.
+- **Archived** marks events the panel itself has overwritten. The service keeps these in its `data_dir`.
+- **Export** saves the events that match as a CSV file, for a spreadsheet.
+
+The log shows when people come and go, so keep exports private.

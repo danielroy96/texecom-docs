@@ -1,4 +1,6 @@
 ---
+import "@fontsource-variable/inter";
+import "@fontsource-variable/jetbrains-mono";
 import "./style.css";
 import Icon from "./Icon.astro";
 import { guides } from "./library";
@@ -75,7 +77,9 @@ const name = title + " · Texecom Dashboard";
         {guides.map((g) => (
           <a
             href={"/" + g.slug + "/"}
-            data-content={g.page.rawContent().toLowerCase()}
+            data-content={(g.title + " " + g.description + " " + g.page.rawContent())
+              .replace(/<figure[\s\S]*?<\/figure>/g, " ")
+              .toLowerCase()}
           >
             <Icon name="file-text" />
             <span>

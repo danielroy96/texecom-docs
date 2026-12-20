@@ -69,3 +69,71 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
 
 if (matchMedia("(max-width: 800px)").matches)
   document.querySelector("details")?.removeAttribute("open");
+
+// Search closes on a click outside it, as the dashboard's does.
+box.addEventListener("click", (e) => {
+  if (e.target === box) box.close();
+});
+
+// A copy button on every code block.
+const icons = {
+  copy: '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+  check: '<path d="M20 6L9 17l-5-5"/>',
+};
+const svg = (name) =>
+  '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+  icons[name] +
+  "</svg>";
+for (const pre of document.querySelectorAll(".prose pre")) {
+  const wrap = document.createElement("div");
+  wrap.className = "code";
+  pre.replaceWith(wrap);
+  wrap.append(pre);
+  const button = document.createElement("button");
+  button.className = "button ghost square copy";
+  button.type = "button";
+  button.setAttribute("aria-label", "Copy code");
+  button.innerHTML = svg("copy");
+  button.addEventListener("click", async () => {
+    const text = pre.innerText.replace(/\n$/, "");
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      // Where the clipboard API is refused, copy the selected code the older way.
+      const range = document.createRange();
+      range.selectNodeContents(pre);
+      getSelection().removeAllRanges();
+      getSelection().addRange(range);
+      const copied = document.execCommand("copy");
+      getSelection().removeAllRanges();
+      if (!copied) return;
+    }
+    button.innerHTML = svg("check");
+    button.setAttribute("aria-label", "Copied");
+    setTimeout(() => {
+      button.innerHTML = svg("copy");
+      button.setAttribute("aria-label", "Copy code");
+    }, 2000);
+  });
+  wrap.append(button);
+}
+
+// "On this page" marks the section being read.
+const toc = [...document.querySelectorAll(".toc a")];
+const sections = toc
+  .map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))))
+  .filter(Boolean);
+function current() {
+  const top = parseFloat(getComputedStyle(root).getPropertyValue("--header-height")) * 16 + 32;
+  let n = 0;
+  for (const [i, h] of sections.entries()) if (h.getBoundingClientRect().top <= top) n = i;
+  if (innerHeight + scrollY >= document.body.scrollHeight - 2) n = sections.length - 1;
+  for (const [i, a] of toc.entries()) {
+    if (i === n) a.setAttribute("aria-current", "true");
+    else a.removeAttribute("aria-current");
+  }
+}
+if (sections.length) {
+  addEventListener("scroll", current, { passive: true });
+  current();
+}

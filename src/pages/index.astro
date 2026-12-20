@@ -28,31 +28,31 @@ const cards: [string, string, string, IconName][] = [
   description="Connect a Texecom Premier Elite alarm to Home Assistant with ESPHome and MQTT. Install Texecom Dashboard, check zones and manage settings from your browser."
 >
   <section class="hero">
-    <div>
-      <div class="headline">Documentation</div>
-      <h1>Texecom Dashboard</h1>
-      <p>
-        Connect your Premier Elite alarm to Home Assistant. Monitor zones,
-        control areas and manage panel settings from your browser.
-      </p>
-      <div class="actions">
-        <a class="button xl solid" href="/installation/">
-          Get started <Icon name="arrow-right" />
-        </a>
-        <a class="button xl outline" href="/overview/">Explore features</a>
-      </div>
-    </div>
-    <div class="keypad-frame">
-      <a class="keypad" href="/overview/#use-the-virtual-keypad">
-        <img
-          src="/overview.png"
-          width="1600"
-          height="1000"
-          alt="Explore the virtual keypad shown in the Texecom Dashboard simulator"
-        />
+    <div class="headline">Documentation</div>
+    <h1>Texecom Dashboard</h1>
+    <p>
+      Connect your Premier Elite alarm to Home Assistant. Monitor zones,
+      control areas and manage panel settings from your browser.
+    </p>
+    <div class="actions">
+      <a class="button xl solid" href="/installation/">
+        Get started <Icon name="arrow-right" />
       </a>
+      <a class="button xl outline" href="/overview/">Explore features</a>
     </div>
   </section>
+  <a class="window" href="/overview/">
+    <div class="window-bar" aria-hidden="true">
+      <span></span><span></span><span></span>
+      <span class="address">alarm.example.com</span>
+    </div>
+    <img
+      src="/overview.png"
+      width="1600"
+      height="1000"
+      alt="The dashboard's overview: each area's state, the panel's keypad, power and live events"
+    />
+  </a>
   <section class="cards">
     {cards.map(([slug, title, body, icon]) => (
       <a class="card" href={"/" + slug + "/"}>

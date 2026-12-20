@@ -1,37 +1,79 @@
 ---
 title: Settings and backups
-description: Find a setting by name, review a staged change and recover earlier values using history or a backup.
+description: Find a setting, change it safely, manage users' codes and put back earlier settings from history or a backup.
 section: User guide
 order: 7
 ---
 
 ## Find a setting
 
-Use **Find a setting** or press **⌘K** on a Mac. Search for a term such as “bell” to find related options across pages. The installation manual’s section and option number help you match each result to the keypad.
+Choose **Find a setting** at the top of the sidebar, or press **⌘K** (**Ctrl K** on Windows and Linux). Type a word such as "bell" to see every matching setting, wherever it is. Each one shows the installation manual's section and number, such as "System config 37", so you can find it at the keypad too.
 
-[![Search results for bell settings with manual references](/search.png)](/search.png)
+<figure>
 
-Open [Bells and sounders](/topic-bells.png) to see the options grouped by topic. The service supplies the list of fields for your panel. Fields marked **Unconfirmed** stay read-only.
+[![Search results for "bell", each with its page and manual reference](/search.png)](/search.png)
 
-## Rename a zone
+<figcaption>Searching for "bell".</figcaption>
+</figure>
 
-1. Make a backup and verify that all areas are disarmed. Check [gateway permissions](/permissions/) before editing.
-2. Open **Zones**, select the correct zone number and edit its name. Check the staged change count.
-3. Open **Review and send**. Compare the old and new values and remove any unrelated edits before sending.
-4. Check **Settings history** for the result. If someone changed the value at the keypad during your edit, refresh and review the new value before trying again.
+Settings are grouped in the sidebar as the manual groups them: zones, areas, users, devices, system settings and more. Pages for things your panel doesn't use, such as reporting to an alarm receiving centre, are hidden until you turn on **Show hidden settings**. Pages such as **Bells and sounders** gather related settings from across the panel in one place.
 
-[![Zone editor showing the Front Door name, zone type and area assignments](/zone-editor.png)](/zone-editor.png)
+<figure>
 
-**Copy settings** and **Paste from …** stage changes between items of the same kind. Names and other text stay with their original items.
+[![The Bells and sounders page, with bell settings from several sections of the manual](/topic-bells.png)](/topic-bells.png)
 
-## Manage user codes
+<figcaption>Bells and sounders, one of the pages grouped by topic.</figcaption>
+</figure>
 
-The dashboard shows whether a code exists. **Set code** requires a new four to six digit code entered twice and authorisation from a panel user with Setup Users permission covering the relevant areas. **Clear code** removes the user’s code. Use the physical keypad for master and engineer codes.
+The settings shown depend on your panel, and some can't be changed:
 
-## Undo or restore
+- **Unconfirmed:** where the setting lives in the panel hasn't been checked yet. It's read only.
+- **Not checked on this model:** the setting comes from Wintex's tables for your model, but hasn't been checked on a real one. It's read only unless the service has `writes_unverified` on.
+- **Risky:** changing it could, for example, cut off remote access or start the panel dialling. You're asked to confirm before it's sent.
 
-For one mistake, open **Settings history → Changes sent from the app**. The journal records who made the change. **Undo** works only while the panel still holds the value sent. Entries marked **Not sent** have nothing to undo.
+## Change a setting
 
-For several changes, open **Backup and restore**. Compare a snapshot, a compatible Wintex account or factory defaults with the panel. Review the differences and select only the fields you intend to restore. The service applies eligible items individually. If a restore stops, check history for completed writes before continuing.
+Changes need [`writes`](/permissions/) turned on, and every area disarmed. Take a snapshot or a Wintex backup first.
 
-Snapshots exclude user codes. Keep separate secure backups of your installation and Docker data.
+1. Open the page, such as **Zones**, and choose the item, such as zone 9.
+2. Make your changes. Nothing is sent yet: the button at the top, **Review (1)**, counts the changes waiting.
+3. Choose **Review**. Check each change against the value it replaces, and discard anything you didn't mean.
+4. Read any warnings, confirm the risks if asked, and choose **Send to panel**. Keep the tab open until it finishes.
+
+<figure>
+
+[![Editing zone 9, Front Door: its name, zone type and areas](/zone-editor.png)](/zone-editor.png)
+
+<figcaption>Editing a zone.</figcaption>
+</figure>
+
+If someone changes the same setting at a keypad while you're editing, the review shows the value when you began, the value on the panel now and your change. Choose **Use panel value** to drop your change, or keep yours and send again.
+
+To set up several items alike, **Copy settings** and **Paste from …** copy one item's settings to another of the same kind. To change several at once, tick them in the list and choose **Edit … together**. Names and codes are never copied.
+
+## Users and codes
+
+The dashboard never shows a code, only whether a user has one. Changing codes needs [`codes`](/permissions/) as well as `writes`.
+
+- **Add a user** opens the next free user. Set their name, areas and options, and send them as above.
+- **Set code now**, **Change code now** and **Clear code now** act straight away. Enter the new 4 to 6 digit code twice, then the code of a panel user with **Setup Users** for that user's areas, as at a keypad.
+- Change the master and engineer codes at a keypad.
+
+## Undo a change
+
+Open **Settings history**. **Changes sent from the app** lists every change, newest first, with who made it and what it replaced.
+
+- **Undo** puts the old value back, but only if nothing has changed it since.
+- **Not sent** marks a change that never reached the panel, so there's nothing to undo.
+
+## Restore from a backup
+
+Open **Backup and restore** to put back many settings at once.
+
+1. Choose what to compare the panel with: a snapshot, a Wintex account file, or Wintex's factory defaults.
+2. Choose **Compare**. The differences are listed, item by item.
+3. Tick only the items you want back, and choose **Restore**.
+
+Each item is sent on its own. If a restore stops part way, check **Settings history** to see what was sent before you try again. A whole restore can be undone in one go from **Settings history**.
+
+The service takes a snapshot when it starts, every day and after changes at a keypad. Snapshots and backups never include codes. Keep your own backup of the `texecom` folder and the `texecom-data` volume too.
