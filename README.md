@@ -6,6 +6,8 @@ Static Astro site for https://texecom.danroy.uk. The documentation contains simu
 
 Use Node 22, run `npm ci` and start `npm run dev`. Edit the Markdown files in src/guides. The section and order fields drive navigation and search. Run `npm run check && npm run build && npm test` before publishing. Use `npm run preview` to inspect dist.
 
+The site wears the dashboard's look: Nuxt UI's blue and slate, its radius, the system font, light or dark with the system, Lucide icons and the same favicon. The top of `src/style.css` says where each comes from in texecom-dashboard; change both together.
+
 ## Cloudflare Pages
 
 Connect danielroy96/texecom-docs to Pages as texecom-docs with production branch main, repository root, build command `npm run check && npm run build && npm test` and output dist. Set NODE_VERSION to 22. Add texecom.danroy.uk in Custom domains and verify HTTPS and sitemap-index.xml. No alarm credentials belong in this project.

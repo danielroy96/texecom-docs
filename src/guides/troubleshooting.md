@@ -32,7 +32,7 @@ Check the ESP32’s IP address and Wi-Fi connection. Confirm `esphome_api`, port
 
 ## Settings unavailable or read-only
 
-Check the UDL password, [model and firmware support](/installation/) and the relevant [gateway switch](/permissions/). Wait for physical keypad activity to finish and make sure all areas are unset. Protected and unconfirmed fields can remain locked even when writes are enabled.
+Check the UDL password, [model and firmware support](/installation/) and the relevant [gateway switch](/permissions/). Wait for physical keypad activity to finish and make sure all areas are disarmed. Protected and unconfirmed fields can remain locked even when writes are enabled.
 
 ## History disappeared
 

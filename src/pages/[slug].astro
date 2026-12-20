@@ -1,5 +1,6 @@
 ---
 import Layout from "../Layout.astro";
+import Icon from "../Icon.astro";
 import { guides } from "../library";
 export function getStaticPaths() {
   return guides.map((g, i) => ({ params: { slug: g.slug }, props: { i } }));
@@ -14,33 +15,45 @@ const next = guides[i + 1];
   <div class="docs">
     <aside>
       <details open>
-        <summary>Documentation</summary>
-        {guides.map((item, n) => (
-          <>
-            {item.section !== guides[n - 1]?.section && <b>{item.section}</b>}
-            <a
-              aria-current={n === i ? "page" : undefined}
-              href={"/" + item.slug + "/"}
-            >
-              {item.title}
-            </a>
-          </>
-        ))}
+        <summary>Documentation <Icon name="chevron-down" /></summary>
+        <nav aria-label="Documentation">
+          {guides.map((item, n) => (
+            <>
+              {item.section !== guides[n - 1]?.section && (
+                <span class="group">{item.section}</span>
+              )}
+              <a
+                class="navitem"
+                aria-current={n === i ? "page" : undefined}
+                href={"/" + item.slug + "/"}
+              >
+                {item.title}
+              </a>
+            </>
+          ))}
+        </nav>
       </details>
     </aside>
     <article>
-      <div class="label">{g.section}</div>
-      <h1>{g.title}</h1>
-      <p class="intro">{g.description}</p>
-      <Content />
+      <div class="page-header">
+        <div class="headline">{g.section}</div>
+        <h1>{g.title}</h1>
+        <p class="intro">{g.description}</p>
+      </div>
+      <div class="prose">
+        <Content />
+      </div>
       {next && (
-        <a class="next" href={"/" + next.slug + "/"}>
-          Next · {next.title} →
+        <a class="surround" href={"/" + next.slug + "/"}>
+          <small>Next</small>
+          <span>
+            {next.title} <Icon name="arrow-right" />
+          </span>
         </a>
       )}
     </article>
     <aside class="toc">
-      <b>On this page</b>
+      <p>On this page</p>
       {getHeadings()
         .filter((h) => h.depth === 2)
         .map((h) => (

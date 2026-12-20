@@ -29,7 +29,7 @@ By default every Home Assistant admin can sign in. To restrict access, add `NUXT
 
 ## Verify both paths
 
-Find the alarm under **Settings → Devices & services → MQTT**. Expect an alarm entity for each configured area, sensors for zones in use and panel conditions such as power or faults. With the system unset, open a normal entry door and compare the zone in Home Assistant with **Overview**. Close it and verify both update.
+Find the alarm under **Settings → Devices & services → MQTT**. Expect an alarm entity for each configured area, sensors for zones in use and panel conditions such as power or faults. With the system disarmed, open a normal entry door and compare the zone in Home Assistant with **Overview**. Close it and verify both update.
 
 > MQTT controls are separate from dashboard permissions. The service accepts an arm-away command for configured areas even when `gateway.control` is off. Restrict broker access and who can publish commands. The example omits `ALARM_CODE`, so Home Assistant disarming is unavailable.
 

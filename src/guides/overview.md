@@ -7,21 +7,21 @@ order: 5
 
 ## Read the overview
 
-An **area** is a group you can set or unset together, such as a house or garage. A **zone** is an input, such as a door contact or motion detector. An area can be unset and still have zones reporting movement.
+An **area** is a group you can arm or disarm together, such as a house or garage. A **zone** is an input, such as a door contact or motion detector. An area can be disarmed and still have zones reporting movement.
 
 [![Overview of the simulated Elite 64 showing area readiness, keypad, power and live events](/overview.png)](/overview.png)
 
 Check the connection indicator first. Compare the area state with the physical keypad, then look for system alerts, mains and battery readings, and recent events. An alert can identify a tamper, a fault or an area waiting for a reset. Resolve the cause before resetting. Engineer and anti-code resets require assistance outside the dashboard.
 
-## Set or unset an area
+## Arm or disarm an area
 
-With [area controls enabled](/permissions/), choose **Set** for a full arm or **Part set** for one of the panel’s named part arms. Check the open zones in the confirmation, close any doors that prevent setting, then confirm. Follow the exit countdown and check the final state.
+With [area controls enabled](/permissions/), choose **Full arm**, or **Part arm** for one of the panel’s named part arms. Check the open zones in the confirmation, close any doors that stop the area arming, then confirm. Follow the exit countdown and check the final state.
 
-To unset, select the armed area’s disarm action and enter an authorised panel user code. Repeated wrong codes temporarily lock code entry across the app. Wait for the countdown before trying again.
+To disarm, choose the armed area’s **Disarm** and enter an authorised panel user code. Repeated wrong codes temporarily lock code entry across the app. Wait for the countdown before trying again.
 
 ## Understand omitted zones
 
-An omitted zone leaves that part of the property without its usual protection. While the area is unset, the zone list allows a user with a valid code to omit or reinstate zones marked **Omittable**. Check the resulting status at the panel. If all blocking zones qualify, the arm dialog can offer **Omit and arm**.
+An omitted zone leaves that part of the property without its usual protection. While the area is disarmed, the zone list allows a user with a valid code to omit or reinstate zones marked **Omittable**. Check the resulting status at the panel. If all blocking zones qualify, the arm dialog can offer **Omit and arm** (or **Omit and part arm**).
 
 ## Use the virtual keypad
 

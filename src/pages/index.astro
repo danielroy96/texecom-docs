@@ -1,23 +1,24 @@
 ---
 import Layout from "../Layout.astro";
-const cards = [
+import Icon, { type IconName } from "../Icon.astro";
+const cards: [string, string, string, IconName][] = [
   [
     "installation",
     "Installation",
     "Check panel support, flash the ESP32 and run both containers with Docker Compose.",
-    "M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5",
+    "download",
   ],
   [
     "overview",
     "User guide",
     "Read live zones, use the keypad and review changes before sending them to the panel.",
-    "M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14",
+    "book-open",
   ],
   [
     "troubleshooting",
     "Troubleshooting",
     "Trace a lost connection, fix sign-in issues or find out why a setting is read-only.",
-    "M2 12h5l3-8 4 16 3-8h5",
+    "life-buoy",
   ],
 ];
 ---
@@ -28,45 +29,35 @@ const cards = [
 >
   <section class="hero">
     <div>
-      <div class="label">
-        <i></i> Documentation
-      </div>
-      <h1>
-        Texecom
-        <br />
-        Dashboard
-      </h1>
+      <div class="headline">Documentation</div>
+      <h1>Texecom Dashboard</h1>
       <p>
         Connect your Premier Elite alarm to Home Assistant. Monitor zones,
         control areas and manage panel settings from your browser.
       </p>
       <div class="actions">
-        <a href="/installation/">
-          Get started <span>→</span>
+        <a class="button xl solid" href="/installation/">
+          Get started <Icon name="arrow-right" />
         </a>
-        <a href="/overview/">Explore features</a>
+        <a class="button xl outline" href="/overview/">Explore features</a>
       </div>
     </div>
-    <div class="drawing">
+    <div class="keypad-frame">
       <a class="keypad" href="/overview/#use-the-virtual-keypad">
-        <img src="/overview.png" width="1600" height="1000" alt="Explore the virtual keypad shown in the Texecom Dashboard simulator" />
+        <img
+          src="/overview.png"
+          width="1600"
+          height="1000"
+          alt="Explore the virtual keypad shown in the Texecom Dashboard simulator"
+        />
       </a>
     </div>
   </section>
   <section class="cards">
-    {cards.map(([slug, title, body, path]) => (
-      <a href={"/" + slug + "/"}>
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linejoin="round"
-          stroke-linecap="round"
-        >
-          <path d={path} />
-        </svg>
-        <span>↗</span>
+    {cards.map(([slug, title, body, icon]) => (
+      <a class="card" href={"/" + slug + "/"}>
+        <Icon name={icon} />
+        <Icon name="arrow-right" class="go" />
         <h2>{title}</h2>
         {body}
       </a>
@@ -79,8 +70,13 @@ const cards = [
       Home Assistant discovers the alarm through MQTT. The dashboard uses the
       service’s HTTP gateway and Home Assistant sign-in.
     </p>
-    {["esp32", "service", "dashboard"].map((s) => (
-      <a href={"https://github.com/danielroy96/texecom-" + s}>texecom-{s} ↗</a>
-    ))}
+    <div class="links">
+      {["esp32", "service", "dashboard"].map((s) => (
+        <a class="button outline" href={"https://github.com/danielroy96/texecom-" + s}>
+          <Icon name="github" />
+          texecom-{s}
+        </a>
+      ))}
+    </div>
   </section>
 </Layout>

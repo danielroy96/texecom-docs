@@ -1,13 +1,18 @@
 ---
 import Layout from "../Layout.astro";
+import Icon from "../Icon.astro";
 ---
 
 <Layout
   title="Page not found"
   description="Find the Texecom Dashboard documentation."
 >
-  <article>
+  <article class="notfound">
+    <div class="headline">404</div>
     <h1>Page not found</h1>
-    <a href="/">Return to the documentation →</a>
+    <p>That page isn’t in the documentation.</p>
+    <a class="button xl solid" href="/">
+      <Icon name="arrow-left" /> Back to the documentation
+    </a>
   </article>
 </Layout>

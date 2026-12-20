@@ -11,4 +11,11 @@ export default defineConfig({
   build: {
     inlineStylesheets: 'auto',
   },
+  markdown: {
+    // Code follows the page's light or dark mode (style.css's color-scheme).
+    shikiConfig: {
+      themes: { light: 'github-light', dark: 'github-dark' },
+      defaultColor: 'light-dark()',
+    },
+  },
 });

@@ -15,7 +15,7 @@ Open [Bells and sounders](/topic-bells.png) to see the options grouped by topic.
 
 ## Rename a zone
 
-1. Make a backup and verify that all areas are unset. Check [gateway permissions](/permissions/) before editing.
+1. Make a backup and verify that all areas are disarmed. Check [gateway permissions](/permissions/) before editing.
 2. Open **Zones**, select the correct zone number and edit its name. Check the staged change count.
 3. Open **Review and send**. Compare the old and new values and remove any unrelated edits before sending.
 4. Check **Settings history** for the result. If someone changed the value at the keypad during your edit, refresh and review the new value before trying again.

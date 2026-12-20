@@ -14,9 +14,9 @@ The gateway requires `GATEWAY_TOKEN` even for reading. These permissions apply t
 ## Daily controls
 
 - `control` enables full and part arming, disarming, zone omission and reinstatement, PC control outputs and control timers.
-- `reset` allows a user reset when an unset area requests one.
-- `clock` lets you synchronise the panel clock when all areas are unset. It also exposes a Home Assistant button.
-- `chime` allows per-area chime changes while all areas are unset.
+- `reset` allows a user reset when a disarmed area requests one.
+- `clock` lets you synchronise the panel clock when all areas are disarmed. It also exposes a Home Assistant button.
+- `chime` allows per-area chime changes while all areas are disarmed.
 
 ## Higher-impact actions
 

@@ -13,7 +13,7 @@ For wider problems, compare mains and battery readings with recent keypad and ex
 
 ## Run a walk test
 
-With the system unset, open **Walk test**, select the zones and start. Walk past each detector or open and close the relevant door. Wait for a tick beside each zone, then finish. Print the report or revisit missed zones. This page listens for activity without arming the system or driving the sounders.
+With the system disarmed, open **Walk test**, select the zones and start. Walk past each detector or open and close the relevant door. Wait for a tick beside each zone, then finish. Print the report or revisit missed zones. This page listens for activity without arming the system or driving the sounders.
 
 ## Test sounders and outputs
 
